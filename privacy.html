@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — NudgeStack</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap"><img src="icon.svg" alt=""><a href="./">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="data-deletion.html">Data Deletion</a></div></nav>
+<main class="wrap">
+<h1>Privacy Policy</h1>
+<p class="meta">Effective 2 December 2026 · Last updated 2 December 2026</p>
+
+<p>This policy explains what personal data NudgeStack collects, why, how long we keep it, who we share it with, and the choices and rights you have. It applies to the NudgeStack portal, the NudgeStack API and this website (together, the "Service").</p>
+
+<h2 id="who-we-are">1. Who we are</h2>
+<p>NudgeStack is operated by <strong>Suraj Kumar Agrawal</strong>, a sole proprietor carrying on business as <strong>Nomora Tech</strong>, Bengaluru, India ("NudgeStack", "we", "us"). Full contact details are in <a href="#contact">section 14</a>.</p>
+<p>The Service is used by businesses ("Businesses") to verify their own customers ("End customers") with one-time passcodes delivered on WhatsApp. People who use the portal on behalf of a Business are "Business users".</p>
+
+<h2 id="roles">2. Our role</h2>
+<ul>
+<li><strong>Business users and Business account data:</strong> we decide why and how this data is processed, so we are the <em>Data Fiduciary</em> under India's Digital Personal Data Protection Act, 2023 ("DPDP Act").</li>
+<li><strong>End-customer data</strong> (phone numbers and verification records): we process it only on behalf of, and on the instructions of, the Business that requested the verification. The Business is the Data Fiduciary and we are its <em>Data Processor</em>. End customers should contact the Business first about their data; we help the Business respond.</li>
+</ul>
+
+<h2 id="data-we-collect">3. Data we collect</h2>
+<h3>3.1 Business users</h3>
+<ul>
+<li>From Google Sign-In: your name, email address and Google account identifier. We do not receive your Google password and do not access any other Google data.</li>
+<li>Session data: a session cookie that keeps you signed in (stored on our side only as a hash).</li>
+<li>Team data: the email addresses of people you invite to your Business, and your membership status.</li>
+<li>Activity records: an audit trail of actions taken in your Business (for example "API key created"), with the time and who did it.</li>
+</ul>
+<h3>3.2 Business account data</h3>
+<ul>
+<li>Business name and country.</li>
+<li>API keys: we store only a one-way hash of each key plus a short prefix so you can recognise it. We cannot show a key again after it is created.</li>
+</ul>
+<h3 id="meta-data">3.3 Data from Meta (WhatsApp Business Platform)</h3>
+<p>When a Business connects its WhatsApp Business account through Meta's Embedded Signup, Meta shares with us, and we store:</p>
+<ul>
+<li>identifiers of the Business's Meta business portfolio, WhatsApp Business account and phone number, the display phone number and display name;</li>
+<li>an access token that Meta issues to NudgeStack for that Business (stored encrypted) and the phone number's two-step verification PIN that we generate when registering the number (stored encrypted);</li>
+<li>the status of the authentication message template we create for the Business, and the health / sending status of the account and phone number;</li>
+<li>message status notifications ("webhooks") about messages we sent for the Business, such as sent, delivered, read or failed. These notifications include the End customer's phone number and a message identifier.</li>
+</ul>
+<p>We use Meta data only to provide the Service to the Business that connected the account, as described in section 4, and in line with Meta's Platform Terms and Developer Policies.</p>
+<h3>3.4 End customers</h3>
+<ul>
+<li>The phone number the Business asks us to verify.</li>
+<li>Verification records: status (for example pending, approved, expired), number of attempts, timestamps and delivery status.</li>
+<li>The one-time passcode is stored only as a one-way keyed hash and is never shown to the Business or written to our logs. We put the passcode in the WhatsApp message to the End customer; we do not read replies or other messages.</li>
+</ul>
+<h3>3.5 Technical logs</h3>
+<p>Our servers keep operational logs (request identifiers, timestamps, outcomes and error details) to run and secure the Service. Phone numbers, passcodes, API keys, tokens and other secrets are redacted before logs are written. We do not use advertising cookies or third-party analytics.</p>
+
+<h2 id="use">4. How we use data</h2>
+<ul>
+<li>To sign Business users in and keep their accounts secure.</li>
+<li>To connect a Business's WhatsApp Business account, register its number, create its authentication template and monitor whether it can send.</li>
+<li>To send one-time passcodes to End customers when the Business requests it, check the code entered, and report delivery status to the Business.</li>
+<li>To prevent abuse, investigate problems, and keep audit records of account activity.</li>
+<li>To meet legal obligations.</li>
+</ul>
+<p>We do <strong>not</strong> sell personal data, use it for advertising or marketing, build profiles of End customers, share it with data brokers, or use it to train artificial-intelligence models. We do not combine one Business's data with another's.</p>
+<p>Our legal basis for processing Business-user data is your consent when you sign up and the legitimate uses allowed by the DPDP Act. End-customer data is processed on the Business's instructions; the Business is responsible for giving its End customers notice and obtaining any consent required by law.</p>
+
+<h2 id="google">5. Google user data</h2>
+<p>NudgeStack's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We request only basic sign-in information (OpenID, email address and profile name) and use it only to sign you in and identify you to your team.</p>
+
+<h2 id="sharing">6. Who we share data with</h2>
+<table>
+<tr><th>Recipient</th><th>Purpose</th><th>Data</th><th>Location</th></tr>
+<tr><td>Meta Platforms (WhatsApp Business Platform)</td><td>Deliver passcode messages from the Business's own WhatsApp account; manage the account on the Business's behalf</td><td>End-customer phone number, message containing the passcode, Business's WhatsApp identifiers</td><td>Meta's global infrastructure, under Meta's terms</td></tr>
+<tr><td>Supabase (database hosting)</td><td>Store Service data</td><td>All data in section 3</td><td>Mumbai, India</td></tr>
+<tr><td>Google</td><td>Sign-in for Business users</td><td>Sign-in request</td><td>Global</td></tr>
+<tr><td>ngrok (secure tunnel)</td><td>Carries Meta's message status notifications to our servers while the Service is in development and testing</td><td>Status notifications (section 3.3) in transit; ngrok does not store them for us</td><td>Global</td></tr>
+</table>
+<p>Our service providers may use the data only to provide their services to us. We will update this table before we start using a new provider. We may also disclose data when the law requires it (see <a href="#public-authority-requests">section 10</a>), or to a successor if the Service is transferred, subject to this policy.</p>
+
+<h2 id="location">7. Where data is stored</h2>
+<p>We store Service data in India (Mumbai). Meta processes WhatsApp messages on its own infrastructure, which may be outside India.</p>
+
+<h2 id="retention">8. How long we keep data</h2>
+<table>
+<tr><th>Data</th><th>Kept for</th></tr>
+<tr><td>Verification and delivery records (including End-customer phone numbers)</td><td>1 year from creation, then deleted automatically</td></tr>
+<tr><td>Meta message status notifications (raw)</td><td>7 days, then deleted automatically</td></tr>
+<tr><td>One-time passcodes</td><td>Stored only as a hash; useless after the verification expires (at most 30 minutes) and deleted with the verification record</td></tr>
+<tr><td>Sign-in sessions</td><td>Until sign-out or expiry (at most 30 days), then deleted</td></tr>
+<tr><td>Pending invitations</td><td>7 days, then expire</td></tr>
+<tr><td>Business user and Business account data, Meta access tokens</td><td>While the account is active; deleted within 30 days of a deletion request or account closure (see <a href="data-deletion.html">Data Deletion</a>)</td></tr>
+<tr><td>Audit records (contain no End-customer phone numbers)</td><td>Kept for security and accountability; once your account is deleted they can no longer be linked to your name or email</td></tr>
+<tr><td>Operational logs</td><td>As short as practical for troubleshooting and security, and no longer than 90 days</td></tr>
+</table>
+
+<h2 id="security">9. Security</h2>
+<ul>
+<li>Connections use HTTPS (TLS).</li>
+<li>Meta access tokens and phone-number PINs are encrypted with envelope encryption; passcodes, API keys and session tokens are stored only as hashes.</li>
+<li>Every Business's data is isolated in the database; access is limited to what is needed to run the Service.</li>
+<li>Sensitive values are redacted from logs.</li>
+</ul>
+<p>If a personal data breach occurs, we will inform affected Businesses and users and the Data Protection Board of India as required by law.</p>
+
+<h2 id="public-authority-requests">10. Requests from public authorities</h2>
+<p>We follow this policy for any request from a government or public authority for data:</p>
+<ul>
+<li><strong>Legality review:</strong> every request is reviewed to confirm it is lawful, issued by a competent authority, and follows due process.</li>
+<li><strong>Challenge:</strong> we challenge or seek clarification of requests that are unlawful, overly broad or unclear, using available legal remedies.</li>
+<li><strong>Data minimisation:</strong> if we must comply, we disclose only the minimum data the request lawfully requires.</li>
+<li><strong>Documentation:</strong> we keep a record of each request, our review and our response.</li>
+<li><strong>Notice:</strong> where the law allows, we notify the affected Business before disclosing its data.</li>
+</ul>
+
+<h2 id="rights">11. Your rights</h2>
+<p>Under the DPDP Act and applicable law you may:</p>
+<ul>
+<li>ask for a summary of the personal data we hold about you and how we process it;</li>
+<li>ask us to correct, complete or update it;</li>
+<li>ask us to erase it (see <a href="data-deletion.html">Data Deletion</a>);</li>
+<li>withdraw consent (this does not affect processing done before withdrawal; we may then be unable to provide the Service);</li>
+<li>nominate another person to exercise your rights in case of death or incapacity;</li>
+<li>raise a grievance with us, and, if not resolved, with the Data Protection Board of India.</li>
+</ul>
+<p>Email <a href="mailto:surajbhupal@gmail.com">surajbhupal@gmail.com</a> from the address linked to your account. We respond within 30 days. End customers: please contact the Business that sent you the code; you may also write to us and we will pass your request to that Business and act on its instructions.</p>
+
+<h2 id="data-deletion">12. Data deletion</h2>
+<p>How to request deletion, what we delete and how fast is described on our <a href="data-deletion.html">Data Deletion</a> page.</p>
+
+<h2 id="children">13. Children</h2>
+<p>The Service is for businesses. Business users must be at least 18 years old. We do not knowingly collect data from children for our own purposes.</p>
+
+<h2 id="contact">14. Contact and Grievance Officer</h2>
+<p><strong>Grievance Officer:</strong> Suraj Kumar Agrawal<br>
+<strong>Email:</strong> <a href="mailto:surajbhupal@gmail.com">surajbhupal@gmail.com</a><br>
+<strong>Address:</strong> Suraj Kumar Agrawal (Nomora Tech), 1st Floor, Flat No 102, Comfort Gardenia, No 68 A No 68/D-1, Jogupalaya Main Road, Opp BBMP Play Ground, Ulsoor, Bengaluru Urban 560008, Karnataka, India</p>
+
+<h2 id="changes">15. Changes to this policy</h2>
+<p>We will post any change on this page with a new "Last updated" date. If a change materially affects how we use your data, we will email Business users before it takes effect.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>
