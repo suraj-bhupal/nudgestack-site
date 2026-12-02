@@ -3,7 +3,7 @@
 body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--white)}
 header{background:var(--midnight);color:var(--white)}
 header .wrap{display:flex;align-items:center;gap:12px;padding:16px 20px}
-header img{width:36px;height:36px;border-radius:8px}
+header img{width:36px;height:36px;border-radius:8px;background:var(--ivory)}
 header a{color:var(--white);text-decoration:none;font-weight:700;font-size:20px}
 nav{background:var(--ivory)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:16px;padding:10px 20px}
