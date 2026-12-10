@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NudgeStack — WhatsApp one-time passcodes for businesses</title>
-<meta name="description" content="NudgeStack lets businesses verify their customers with one-time passcodes delivered over WhatsApp from the business's own WhatsApp Business account.">
+<title>NudgeStack — WhatsApp for businesses: passcodes, messages, conversations and payments</title>
+<meta name="description" content="NudgeStack connects a business's own WhatsApp Business account to its systems: one-time passcodes, notifications and campaigns, two-way conversations and payment requests, through one API and a web portal.">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,22 +14,31 @@
 <header><div class="wrap"><img src="icon.svg" alt=""><a href="./">NudgeStack</a></div></header>
 <nav><div class="wrap"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="data-deletion.html">Data Deletion</a><a href="api/">API reference</a><a href="demo/">Portal demo</a></div></nav>
 <main class="wrap">
-<h1>Verify your customers with one-time passcodes on WhatsApp</h1>
-<p>NudgeStack is a platform for businesses that need to confirm a customer's phone number, for example at sign-up or login. The business's backend asks NudgeStack for a verification; NudgeStack generates a one-time passcode and delivers it to the customer on WhatsApp, from the business's own WhatsApp Business account, using an approved authentication message template. The customer types the code back and NudgeStack confirms it.</p>
+<h1>WhatsApp for your business, through one API</h1>
+<p>NudgeStack connects a business's own WhatsApp Business account to its software. The business's backend calls the NudgeStack API (or uses our SDK); its team uses the NudgeStack portal. Messages go out from the business's own WhatsApp number and name, never ours.</p>
+
+<h2>What businesses use it for</h2>
+<ul>
+<li><strong>One-time passcodes.</strong> Confirm a customer's phone number at sign-up or login. NudgeStack sends the code over WhatsApp and checks what the customer enters.</li>
+<li><strong>Notifications and campaigns.</strong> Order updates, reminders and marketing messages to customers who agreed to receive them, using templates approved by WhatsApp.</li>
+<li><strong>Conversations.</strong> Receive customer messages and reply, including from a number that also stays on the WhatsApp Business app.</li>
+<li><strong>Payment requests (India).</strong> Send an order with a Pay button inside WhatsApp; the customer pays through the business's own payment gateway, and the business sees the status and can refund.</li>
+</ul>
 
 <h2>How it works</h2>
 <ol>
-<li><strong>Sign in.</strong> A business user signs in to the NudgeStack portal with Google and creates their business.</li>
-<li><strong>Connect WhatsApp.</strong> The business connects its own WhatsApp Business account and phone number through Meta's official Embedded Signup. NudgeStack is a Meta Tech Provider: the business keeps ownership of its WhatsApp account and pays Meta directly for messages.</li>
-<li><strong>Automatic setup.</strong> NudgeStack registers the number for the WhatsApp Business Platform, creates the authentication message template and monitors the account's health, so the business knows whether it can send.</li>
-<li><strong>Send and check codes.</strong> The business's servers call the NudgeStack API to send a passcode to a customer and to check the code the customer enters. Delivery status is reported back.</li>
+<li><strong>Sign in.</strong> A business user signs in to the NudgeStack portal with Google or email and creates their business.</li>
+<li><strong>Connect WhatsApp.</strong> The business connects its own WhatsApp Business account and phone number through Meta's official Embedded Signup. NudgeStack is a Meta Tech Provider.</li>
+<li><strong>Automatic setup.</strong> NudgeStack registers the number, creates the message templates it needs and tracks their review, quality and limits.</li>
+<li><strong>Build.</strong> The business creates an API key and calls the API from its servers; events arrive at its webhook.</li>
 </ol>
 
-<h2>What we do not do</h2>
+<h2>How we handle data</h2>
 <ul>
-<li>We send only authentication (one-time passcode) messages. No marketing messages.</li>
 <li>We never sell data or use it for advertising.</li>
-<li>Passcodes are stored only as one-way keyed hashes; businesses never see them.</li>
+<li>Each business sees only its own data. Passcodes are stored only as one-way keyed hashes; nobody can read them back.</li>
+<li>Payments go from the customer to the business's own payment gateway. NudgeStack never holds or moves the money.</li>
+<li>WhatsApp messaging is charged by Meta to the business directly.</li>
 </ul>
 
 <h2>Contact</h2>
