@@ -14,7 +14,7 @@
 <nav><div class="wrap"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="data-deletion.html">Data Deletion</a><a href="api/">API reference</a><a href="demo/">Portal demo</a></div></nav>
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Effective 2 December 2026 · Last updated 3 December 2026</p>
+<p class="meta">Effective 2 December 2026 · Last updated 10 December 2026</p>
 
 <p>This policy explains what personal data NudgeStack collects, why, how long we keep it, who we share it with, and the choices and rights you have. It applies to the NudgeStack portal, the NudgeStack API and this website (together, the "Service").</p>
 
@@ -25,13 +25,14 @@
 <h2 id="roles">2. Our role</h2>
 <ul>
 <li><strong>Business users and Business account data:</strong> we decide why and how this data is processed, so we are the <em>Data Fiduciary</em> under India's Digital Personal Data Protection Act, 2023 ("DPDP Act").</li>
-<li><strong>End-customer data</strong> (phone numbers and verification records): we process it only on behalf of, and on the instructions of, the Business that requested the verification. The Business is the Data Fiduciary and we are its <em>Data Processor</em>. End customers should contact the Business first about their data; we help the Business respond.</li>
+<li><strong>End-customer data</strong> (phone numbers, WhatsApp user IDs and profile names, verification records, messages and files, contact details and payment requests): we process it only on behalf of, and on the instructions of, the Business that requested the verification. The Business is the Data Fiduciary and we are its <em>Data Processor</em>. End customers should contact the Business first about their data; we help the Business respond.</li>
 </ul>
 
 <h2 id="data-we-collect">3. Data we collect</h2>
 <h3>3.1 Business users</h3>
 <ul>
 <li>From Google Sign-In: your name, email address and Google account identifier. We do not receive your Google password and do not access any other Google data.</li>
+<li>If you sign in with email and password instead: your email address and your password, stored only as a one-way Argon2id hash. We email you sign-in and confirmation links through Amazon SES.</li>
 <li>Session data: a session cookie that keeps you signed in (stored on our side only as a hash).</li>
 <li>Team data: the email addresses of people you invite to your Business, and your membership status.</li>
 <li>Activity records: an audit trail of actions taken in your Business (for example "API key created"), with the time and who did it.</li>
@@ -46,8 +47,9 @@
 <ul>
 <li>identifiers of the Business's Meta business portfolio, WhatsApp Business account and phone number, the display phone number and display name;</li>
 <li>an access token that Meta issues to NudgeStack for that Business (stored encrypted) and the phone number's two-step verification PIN that we generate when registering the number (stored encrypted);</li>
-<li>the status of the authentication message template we create for the Business, and the health / sending status of the account and phone number;</li>
-<li>message status notifications ("webhooks") about messages we sent for the Business, such as sent, delivered, read or failed. These notifications include the End customer's phone number and a message identifier.</li>
+<li>the status of the message templates we create or manage for the Business, and the health / sending status of the account and phone number;</li>
+<li>notifications ("webhooks") from Meta: delivery statuses of messages sent for the Business (sent, delivered, read or failed); messages that End customers send to the Business (text, files, locations, contact cards, answers to forms and buttons); and payment status for the Business's payment requests. These include the End customer's phone number or WhatsApp user ID and their WhatsApp profile name;</li>
+<li>if the Business keeps using the WhatsApp Business app on the same number and agrees in Meta's signup: the app's address book and up to 180 days of earlier chats.</li>
 </ul>
 <p>We use Meta data only to provide the Service to the Business that connected the account, as described in section 4, and in line with Meta's Platform Terms and Developer Policies.</p>
 <h3>3.4 End customers</h3>
@@ -59,15 +61,22 @@
 <h3>3.5 Technical logs</h3>
 <p>Our servers keep operational logs (request identifiers, timestamps, outcomes and error details) to run and secure the Service. Phone numbers, passcodes, API keys, tokens and other secrets are redacted before logs are written. We do not use advertising cookies or third-party analytics.</p>
 
+<h3 id="business-data">3.4 Data the Business sends through the Service</h3>
+<ul>
+<li>End customers' phone numbers or WhatsApp user IDs, and the content of messages the Business sends: passcodes, notifications, campaign messages, replies and files.</li>
+<li>Payment requests: reference, items, amounts, and a shipping address when the Business gives one. We never receive card, UPI or bank details: the End customer pays inside WhatsApp to the Business's own payment gateway, and we receive only the payment status, the method type (for example UPI) and refund status.</li>
+<li>Webhook endpoint addresses where the Business wants to receive events.</li>
+</ul>
+
 <h2 id="use">4. How we use data</h2>
 <ul>
 <li>To sign Business users in and keep their accounts secure.</li>
-<li>To connect a Business's WhatsApp Business account, register its number, create its authentication template and monitor whether it can send.</li>
-<li>To send one-time passcodes to End customers when the Business requests it, check the code entered, and report delivery status to the Business.</li>
+<li>To connect a Business's WhatsApp Business account, register its number, create and manage its message templates and monitor whether it can send.</li>
+<li>On the Business's instructions: to send its messages to End customers (passcodes, notifications, campaigns, replies and payment requests), check passcodes entered, receive End customers' messages and files for the Business, and report statuses and payment results to the Business, including to its webhook endpoints.</li>
 <li>To prevent abuse, investigate problems, and keep audit records of account activity.</li>
 <li>To meet legal obligations.</li>
 </ul>
-<p>We do <strong>not</strong> sell personal data, use it for advertising or marketing, build profiles of End customers, share it with data brokers, or use it to train artificial-intelligence models. We do not combine one Business's data with another's.</p>
+<p>We do <strong>not</strong> sell personal data, use it for our own advertising or marketing, build profiles of End customers, share it with data brokers, or use it to train artificial-intelligence models. We do not combine one Business's data with another's.</p>
 <p>Our legal basis for processing Business-user data is your consent when you sign up and the legitimate uses allowed by the DPDP Act. End-customer data is processed on the Business's instructions; the Business is responsible for giving its End customers notice and obtaining any consent required by law.</p>
 
 <h2 id="google">5. Google user data</h2>
@@ -76,11 +85,10 @@
 <h2 id="sharing">6. Who we share data with</h2>
 <table>
 <tr><th>Recipient</th><th>Purpose</th><th>Data</th><th>Location</th></tr>
-<tr><td>Meta Platforms (WhatsApp Business Platform)</td><td>Deliver passcode messages from the Business's own WhatsApp account; manage the account on the Business's behalf</td><td>End-customer phone number, message containing the passcode, Business's WhatsApp identifiers</td><td>Meta's global infrastructure, under Meta's terms</td></tr>
+<tr><td>Meta Platforms (WhatsApp Business Platform)</td><td>Deliver the Business's messages and payment requests from its own WhatsApp account; manage the account on the Business's behalf</td><td>End-customer phone number or WhatsApp user ID, message content and files, payment request details, Business's WhatsApp identifiers</td><td>Meta's global infrastructure, under Meta's terms</td></tr>
 <tr><td>Supabase (database hosting)</td><td>Store Service data</td><td>All data in section 3</td><td>Mumbai, India</td></tr>
-<tr><td>Amazon Web Services (application hosting)</td><td>Run the Service: our servers, encryption keys and operational logs</td><td>All data in section 3 while it is processed; encrypted WhatsApp access tokens; operational logs (no passcodes, phone numbers masked)</td><td>Mumbai, India</td></tr>
+<tr><td>Amazon Web Services (application hosting)</td><td>Run the Service: our servers, encryption keys, storage of End customers' files, sending email (Amazon SES) and operational logs</td><td>All data in section 3 while it is processed; files End customers send; email addresses we send links to; encrypted WhatsApp access tokens; operational logs (no passcodes, phone numbers masked)</td><td>Mumbai, India</td></tr>
 <tr><td>Google</td><td>Sign-in for Business users</td><td>Sign-in request</td><td>Global</td></tr>
-<tr><td>ngrok (secure tunnel)</td><td>Carries Meta's message status notifications to our servers while the Service is in development and testing</td><td>Status notifications (section 3.3) in transit; ngrok does not store them for us</td><td>Global</td></tr>
 </table>
 <p>Our service providers may use the data only to provide their services to us. We will update this table before we start using a new provider. We may also disclose data when the law requires it (see <a href="#public-authority-requests">section 10</a>), or to a successor if the Service is transferred, subject to this policy.</p>
 
@@ -91,7 +99,13 @@
 <table>
 <tr><th>Data</th><th>Kept for</th></tr>
 <tr><td>Verification and delivery records (including End-customer phone numbers)</td><td>1 year from creation, then deleted automatically</td></tr>
-<tr><td>Meta message status notifications (raw)</td><td>7 days, then deleted automatically</td></tr>
+<tr><td>Meta notifications (raw)</td><td>7 days, then deleted automatically</td></tr>
+<tr><td>Messages the Business sends (notifications, campaign messages)</td><td>Record kept 1 year from creation; message variables, file links and coupon codes cleared 30 days after the message finished</td></tr>
+<tr><td>Campaigns</td><td>1 year after the campaign finished</td></tr>
+<tr><td>Conversations (messages and files to and from End customers)</td><td>1 year, or 30, 90 or 180 days if the Business chooses; files are deleted with their messages. The Business can erase an End customer at any time, which deletes their contact details, messages and files</td></tr>
+<tr><td>Payment requests and refunds</td><td>1 year from creation, then deleted automatically</td></tr>
+<tr><td>Events sent to the Business's webhook endpoints</td><td>30 days, then deleted automatically</td></tr>
+<tr><td>Email sign-in and confirmation links</td><td>Valid for 30 minutes</td></tr>
 <tr><td>One-time passcodes</td><td>Stored only as a hash; useless after the verification expires (at most 30 minutes) and deleted with the verification record</td></tr>
 <tr><td>Sign-in sessions</td><td>Until sign-out or expiry (at most 30 days), then deleted</td></tr>
 <tr><td>Pending invitations</td><td>7 days, then expire</td></tr>
