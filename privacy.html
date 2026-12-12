@@ -11,10 +11,10 @@
 </head>
 <body>
 <header><div class="wrap"><img src="icon.svg" alt=""><a href="./">NudgeStack</a></div></header>
-<nav><div class="wrap"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="data-deletion.html">Data Deletion</a><a href="api/">API reference</a><a href="demo/">Portal demo</a></div></nav>
+<nav><div class="wrap"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="data-deletion.html">Data Deletion</a><a href="docs/agents/">AI agents</a><a href="api/">API reference</a><a href="demo/">Portal demo</a></div></nav>
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Effective 2 December 2026 · Last updated 10 December 2026</p>
+<p class="meta">Effective 2 December 2026 · Last updated 12 December 2026</p>
 
 <p>This policy explains what personal data NudgeStack collects, why, how long we keep it, who we share it with, and the choices and rights you have. It applies to the NudgeStack portal, the NudgeStack API and this website (together, the "Service").</p>
 
@@ -61,11 +61,20 @@
 <h3>3.5 Technical logs</h3>
 <p>Our servers keep operational logs (request identifiers, timestamps, outcomes and error details) to run and secure the Service. Phone numbers, passcodes, API keys, tokens and other secrets are redacted before logs are written. We do not use advertising cookies or third-party analytics.</p>
 
-<h3 id="business-data">3.4 Data the Business sends through the Service</h3>
+<h3 id="business-data">3.6 Data the Business sends through the Service</h3>
 <ul>
 <li>End customers' phone numbers or WhatsApp user IDs, and the content of messages the Business sends: passcodes, notifications, campaign messages, replies and files.</li>
 <li>Payment requests: reference, items, amounts, and a shipping address when the Business gives one. We never receive card, UPI or bank details: the End customer pays inside WhatsApp to the Business's own payment gateway, and we receive only the payment status, the method type (for example UPI) and refund status.</li>
 <li>Webhook endpoint addresses where the Business wants to receive events.</li>
+</ul>
+
+<h3 id="ai-apps">3.7 AI apps and agents the Business connects</h3>
+<p>A Business can let AI software use the Service on its behalf: a Business user can connect an AI app (for example Claude or ChatGPT) to NudgeStack, and the Business can create agent keys for its own AI agents. For these we keep:</p>
+<ul>
+<li>for a connected AI app: the app's name and identity address, the address it returns to after sign-in, the permissions the Business user granted, which Business user connected it, and when it was connected and last used. Its access and refresh tokens are stored only as one-way hashes;</li>
+<li>for an agent key: its name, permissions, daily limits and approval setting (the key itself only as a hash, like other API keys);</li>
+<li>approval requests: when an AI asks for an action that needs a person's approval (for example a campaign or erasing a contact), the request, including what it would act on (such as recipients' phone numbers), until a Business user decides, it expires or it has run; then we keep only a summary and the outcome;</li>
+<li>in the audit trail, which AI app or agent key took each action, and which Business user connected the app.</li>
 </ul>
 
 <h2 id="use">4. How we use data</h2>
@@ -90,6 +99,7 @@
 <tr><td>Amazon Web Services (application hosting)</td><td>Run the Service: our servers, encryption keys, storage of End customers' files, sending email (Amazon SES) and operational logs</td><td>All data in section 3 while it is processed; files End customers send; email addresses we send links to; encrypted WhatsApp access tokens; operational logs (no passcodes, phone numbers masked)</td><td>Mumbai, India</td></tr>
 <tr><td>Google</td><td>Sign-in for Business users</td><td>Sign-in request</td><td>Global</td></tr>
 </table>
+<p><strong>AI apps the Business connects</strong> are not our service providers. When a Business user connects an AI app, or the Business uses an agent key, NudgeStack sends that AI the data its requests return (for example conversations, contacts, message statuses and templates), on the Business's instruction and only within the permissions the Business granted. The AI provider processes that data under its own terms with the Business. The Business chooses the provider and is responsible for that disclosure; for End-customer data it remains the Data Fiduciary. We never send passcodes, API keys or access tokens to an AI app. A Business user can disconnect an AI app or revoke an agent key at any time, which stops its access at once.</p>
 <p>Our service providers may use the data only to provide their services to us. We will update this table before we start using a new provider. We may also disclose data when the law requires it (see <a href="#public-authority-requests">section 10</a>), or to a successor if the Service is transferred, subject to this policy.</p>
 
 <h2 id="location">7. Where data is stored</h2>
@@ -105,6 +115,8 @@
 <tr><td>Conversations (messages and files to and from End customers)</td><td>1 year, or 30, 90 or 180 days if the Business chooses; files are deleted with their messages. The Business can erase an End customer at any time, which deletes their contact details, messages and files</td></tr>
 <tr><td>Payment requests and refunds</td><td>1 year from creation, then deleted automatically</td></tr>
 <tr><td>Events sent to the Business's webhook endpoints</td><td>30 days, then deleted automatically</td></tr>
+<tr><td>AI app connections</td><td>While connected; a connection unused for 30 days ends automatically. Ended connections are deleted 90 days later; sign-in attempts after 24 hours</td></tr>
+<tr><td>Approval requests</td><td>The requested action's content (for example recipients) until decided, expired (after 48 hours) or run; the request's summary and outcome 90 days after it finished</td></tr>
 <tr><td>Email sign-in and confirmation links</td><td>Valid for 30 minutes</td></tr>
 <tr><td>One-time passcodes</td><td>Stored only as a hash; useless after the verification expires (at most 30 minutes) and deleted with the verification record</td></tr>
 <tr><td>Sign-in sessions</td><td>Until sign-out or expiry (at most 30 days), then deleted</td></tr>
@@ -117,7 +129,8 @@
 <h2 id="security">9. Security</h2>
 <ul>
 <li>Connections use HTTPS (TLS).</li>
-<li>Meta access tokens and phone-number PINs are encrypted with envelope encryption; passcodes, API keys and session tokens are stored only as hashes.</li>
+<li>Meta access tokens and phone-number PINs are encrypted with envelope encryption; passcodes, API keys, session tokens and AI app access tokens are stored only as hashes.</li>
+<li>AI apps and agent keys get only the permissions a Business user grants, with daily sending limits; campaigns, template deletion and contact erasure requested by an AI app wait for a Business user's approval, and an AI can never approve its own requests.</li>
 <li>Every Business's data is isolated in the database; access is limited to what is needed to run the Service.</li>
 <li>Sensitive values are redacted from logs.</li>
 </ul>
