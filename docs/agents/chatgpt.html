@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect ChatGPT — NudgeStack</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="/docs/agents/chatgpt.md">
+</head>
+<body>
+<header><div class="wrap"><img src="/icon.svg" alt=""><a href="/">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="/">Home</a><a href="/docs/agents/">AI agents</a><a href="/api/">API reference</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></nav>
+<main class="wrap">
+<h1 id="connect-chatgpt">Connect ChatGPT</h1>
+<p>ChatGPT connects to remote MCP servers as plugins. Your ChatGPT plan or workspace settings decide whether you may add one.</p>
+<h2 id="add-nudgestack">Add NudgeStack</h2>
+<ol>
+<li>Go to <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>.</li>
+<li>Click <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+<li>Name: <code>NudgeStack</code>. Description: <code>WhatsApp verification codes, messages and chats for my business</code>.</li>
+<li>Under <strong>Connection</strong> choose the public endpoint and enter <code>https://api.nudgestack.co.in/mcp</code>.</li>
+<li>Choose <strong>OAuth</strong> for authentication, read the warning and select <strong>I understand and want to continue</strong>.</li>
+<li>Select <strong>Create as a plugin</strong>, review the tools ChatGPT found, and install the plugin.</li>
+<li>When ChatGPT asks you to sign in, NudgeStack opens: sign in, check the permissions and click <strong>Connect</strong>.</li>
+</ol>
+<h2 id="use-it">Use it</h2>
+<p>Start a new chat, type <code>@</code>, pick NudgeStack and ask, for example &quot;Which WhatsApp chats are unread?&quot;. If you ask for something the connection may not do yet, ChatGPT asks you to sign in again and NudgeStack offers the extra permission.</p>
+<h2 id="disconnect">Disconnect</h2>
+<p>On the NudgeStack Agent access page (<a href="https://app.nudgestack.co.in/agent-access">https://app.nudgestack.co.in/agent-access</a>), click <strong>Disconnect</strong> next to ChatGPT. It stops at once.</p>
+<p>See also: <a href="mcp.html">MCP server</a> · <a href="safety.html">Scopes, caps and approvals</a></p>
+
+<p class="meta">For AI tools: this page as Markdown at <a href="/docs/agents/chatgpt.md">/docs/agents/chatgpt.md</a>; every page at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>

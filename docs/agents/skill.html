@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skill for coding agents — NudgeStack</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="/docs/agents/skill.md">
+</head>
+<body>
+<header><div class="wrap"><img src="/icon.svg" alt=""><a href="/">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="/">Home</a><a href="/docs/agents/">AI agents</a><a href="/api/">API reference</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></nav>
+<main class="wrap">
+<h1 id="agent-skill-for-coding-agents">Agent Skill for coding agents</h1>
+<p>The NudgeStack skill teaches a coding agent how to build a NudgeStack integration: which feature fits which job, keeping keys on the server, idempotency keys, the 24-hour reply window, approval requests (HTTP 202), webhook signature checks and error codes. Version 1.0.0, matching the Node SDK (<code>@nudgestack/node</code>).</p>
+<ul>
+<li>Download: <a href="https://nudgestack.co.in/skills/nudgestack.zip">nudgestack.zip</a></li>
+<li>Read it: <a href="https://nudgestack.co.in/skills/nudgestack/SKILL.md">SKILL.md</a></li>
+</ul>
+<h2 id="claude-code">Claude Code</h2>
+<p>For every project:</p>
+<pre><code class="language-bash">mkdir -p ~/.claude/skills
+curl -fsSL https://nudgestack.co.in/skills/nudgestack.zip -o /tmp/nudgestack-skill.zip
+unzip -o /tmp/nudgestack-skill.zip -d ~/.claude/skills
+</code></pre>
+<p>For one repository, unzip into <code>.claude/skills</code> instead and commit it so your team gets it.</p>
+<h2 id="claude-apps">Claude apps</h2>
+<p>Upload <code>nudgestack.zip</code> where your Claude plan lets you add skills.</p>
+<h2 id="other-coding-agents">Other coding agents</h2>
+<p>Unzip the folder into the agent's skills directory, or tell the agent to read <a href="https://nudgestack.co.in/skills/nudgestack/SKILL.md">https://nudgestack.co.in/skills/nudgestack/SKILL.md</a> and <a href="https://nudgestack.co.in/llms.txt">https://nudgestack.co.in/llms.txt</a> before writing NudgeStack code.</p>
+<p>See also: <a href="./">Use NudgeStack with AI</a></p>
+
+<p class="meta">For AI tools: this page as Markdown at <a href="/docs/agents/skill.md">/docs/agents/skill.md</a>; every page at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>

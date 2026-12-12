@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use NudgeStack with AI — NudgeStack</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="/docs/agents/index.md">
+</head>
+<body>
+<header><div class="wrap"><img src="/icon.svg" alt=""><a href="/">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="/">Home</a><a href="/docs/agents/">AI agents</a><a href="/api/">API reference</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></nav>
+<main class="wrap">
+<h1 id="use-nudgestack-with-ai">Use NudgeStack with AI</h1>
+<p>AI can work with NudgeStack in three ways. All of them go through the same API as your own software, under the same rules: permissions (scopes), daily send caps, and a person's approval for bulk or permanent actions.</p>
+<h2 id="1-connect-an-ai-app">1. Connect an AI app</h2>
+<p>A member of your team connects NudgeStack to an AI app they already use. The AI can then find chats waiting for an answer, reply to customers, send verification codes and template messages, and prepare campaigns for you to approve. It uses the hosted MCP server at <code>https://api.nudgestack.co.in/mcp</code>.</p>
+<ul>
+<li>Setup: <a href="claude.html">Claude</a> · <a href="chatgpt.html">ChatGPT</a> · <a href="claude-code.html">Claude Code</a> · <a href="cursor.html">Cursor</a> · <a href="vscode.html">VS Code</a></li>
+<li>How it works: <a href="mcp.html">MCP server</a></li>
+<li>What an AI may do: <a href="safety.html">Scopes, caps and approvals</a></li>
+</ul>
+<h2 id="2-your-own-ai-agent">2. Your own AI agent</h2>
+<p>Your developers build an agent (a support bot, an operations assistant) that calls the MCP server or the REST API with an <strong>agent key</strong>. Create one on the Agent access page of the portal (<a href="https://app.nudgestack.co.in/agent-access">https://app.nudgestack.co.in/agent-access</a>). An agent key starts read-only, has caps (100 sends a day, 60 requests a minute unless you change them) and, by default, holds bulk or permanent actions until a person approves them.</p>
+<h2 id="3-coding-agents-that-build-your-integration">3. Coding agents that build your integration</h2>
+<p>Point a coding agent (Claude Code, Cursor, Copilot, Codex) at <a href="https://nudgestack.co.in/llms.txt">https://nudgestack.co.in/llms.txt</a>, or install the <a href="skill.html">Agent Skill</a>: it teaches the agent how to integrate NudgeStack correctly (server-side keys, idempotency, the 24-hour reply window, webhook signatures, error codes).</p>
+<h2 id="what-stays-with-people">What stays with people</h2>
+<p>Only people signed in to the portal can connect WhatsApp numbers, invite team members, create keys, connect or disconnect AI apps, approve requests and change Business settings. An AI can never approve its own requests or widen its own access.</p>
+<h2 id="your-data">Your data</h2>
+<p>Results of the tools go to the AI provider you chose. Your Business decides which provider and what it may see: connect only AI apps whose terms you accept, and give them only the permissions a task needs. See the <a href="https://nudgestack.co.in/privacy.html">Privacy Policy</a>.</p>
+
+<p class="meta">For AI tools: this page as Markdown at <a href="/docs/agents/index.md">/docs/agents/index.md</a>; every page at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>

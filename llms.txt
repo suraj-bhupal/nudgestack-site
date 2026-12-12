@@ -1,0 +1,51 @@
+# NudgeStack
+
+> NudgeStack lets a Business reach its customers on WhatsApp from its own number: one-time verification codes, template messages and campaigns, and two-way chats. Use it through the REST API (`/v1`), the Node SDK (`@nudgestack/node`), or the hosted MCP server at https://api.nudgestack.co.in/mcp for AI apps.
+
+Key facts: API keys and AI connections belong to one Business; phone numbers are E.164; times are UTC RFC 3339; errors are RFC 9457 problem+json with a stable `code`; writes take an `Idempotency-Key`; bulk and permanent actions by AI agents may wait for a person's approval (HTTP 202 + approval request).
+
+## AI agents
+
+- [Use NudgeStack with AI](https://nudgestack.co.in/docs/agents/index.md): the three ways AI works with NudgeStack: AI apps over MCP, your own AI agent, coding agents
+- [MCP server](https://nudgestack.co.in/docs/agents/mcp.md): address, sign-in (OAuth or agent key), every tool with its scope and class
+- [Scopes, caps and approvals](https://nudgestack.co.in/docs/agents/safety.md): what an AI may do, daily send caps, which actions wait for a person, untrusted customer text
+- [Connect Claude](https://nudgestack.co.in/docs/agents/claude.md): Claude on the web, desktop and mobile: custom connector with OAuth
+- [Connect ChatGPT](https://nudgestack.co.in/docs/agents/chatgpt.md): ChatGPT: custom MCP server with OAuth
+- [Connect Claude Code](https://nudgestack.co.in/docs/agents/claude-code.md): Claude Code: claude mcp add, OAuth or agent key, the skill
+- [Connect Cursor](https://nudgestack.co.in/docs/agents/cursor.md): Cursor: mcp.json with an agent key
+- [Connect VS Code](https://nudgestack.co.in/docs/agents/vscode.md): VS Code (GitHub Copilot): mcp.json with an agent key
+- [Agent Skill for coding agents](https://nudgestack.co.in/docs/agents/skill.md): install the NudgeStack skill so a coding agent builds your integration correctly
+
+## API
+
+- [API overview](https://nudgestack.co.in/docs/overview.md): authentication, idempotency, pagination, errors, webhooks
+- [Error codes](https://nudgestack.co.in/docs/errors.md): every `code` with its meaning and fix
+- [Approval requests](https://nudgestack.co.in/docs/api/approval-requests.md): list approval requests; get an approval request
+- [Arrivals](https://nudgestack.co.in/docs/api/arrivals.md): list arrivals; get an arrival
+- [Auto-replies](https://nudgestack.co.in/docs/api/auto-replies.md): list auto-reply rules; create an auto-reply rule; get an auto-reply rule; update an auto-reply rule; delete an auto-reply rule; get auto-reply settings; set auto-reply settings
+- [Business](https://nudgestack.co.in/docs/api/business.md): get your Business
+- [Campaigns](https://nudgestack.co.in/docs/api/campaigns.md): list campaigns; create a campaign; get a campaign; cancel a campaign; pause a campaign; list a campaign's recipients; add recipients to a campaign; resume a campaign
+- [Chat links](https://nudgestack.co.in/docs/api/chat-links.md): list QR codes and short links; create a QR code and short link; get a QR code and short link; rename a link or change its message; delete a QR code and short link; download a link's QR code
+- [Contacts](https://nudgestack.co.in/docs/api/contacts.md): list contacts; get a contact; erase a contact; list WhatsApp Business app contacts
+- [Conversation settings](https://nudgestack.co.in/docs/api/conversation-settings.md): get conversation settings; update conversation settings
+- [Conversations](https://nudgestack.co.in/docs/api/conversations.md): list conversations; get a conversation; archive a conversation; block the customer; list conversation messages; reply in a conversation; get a conversation message; mark a conversation read; unarchive a conversation; unblock the customer
+- [Conversions](https://nudgestack.co.in/docs/api/conversions.md): list reporting-only detections; list conversion reports; report an ad-attributed conversion; read a conversion; read Sender conversion settings; update Sender conversion settings; connect Conversions API
+- [Credential](https://nudgestack.co.in/docs/api/credential.md): get the calling credential
+- [Marketing preferences](https://nudgestack.co.in/docs/api/marketing-preferences.md): list marketing preferences
+- [Messages](https://nudgestack.co.in/docs/api/messages.md): list messages; send a template message; get a message
+- [OTP autofill](https://nudgestack.co.in/docs/api/otp-autofill.md): get OTP autofill settings; set OTP autofill settings
+- [Opt-ins](https://nudgestack.co.in/docs/api/opt-ins.md): list opt-ins; get an opt-in
+- [Payments](https://nudgestack.co.in/docs/api/payments.md): list refunds; refund a payment; get a refund; list payment requests; ask a customer to pay; get a payment request; cancel a payment request; update a paid order's status; list payment setups; add a payment setup; get a payment setup; confirm a manual payment setup; remove a payment setup; get a new gateway sign-in link; get payment settings; set payment settings; check payments readiness; get the support contact; set the support contact
+- [Reports](https://nudgestack.co.in/docs/api/reports.md): get a source report
+- [Senders](https://nudgestack.co.in/docs/api/senders.md): list supported languages; list Senders; get a Sender; update a Sender
+- [Signup links](https://nudgestack.co.in/docs/api/signup-links.md): check Meta's marketing terms for opt-in links; list opt-in links; create an opt-in link; get an opt-in link; change an opt-in link; pause an opt-in link; resume an opt-in link
+- [Templates](https://nudgestack.co.in/docs/api/templates.md): list templates; create a template; get a template; update a template; delete a template; un-pause a template
+- [Usernames](https://nudgestack.co.in/docs/api/usernames.md): get the Sender's username; set the Sender's username; delete the Sender's username; list usernames reserved for you
+- [Verifications](https://nudgestack.co.in/docs/api/verifications.md): list Verifications; create a Verification (send an OTP); get a Verification; check a code; resend a code
+- [Webhooks](https://nudgestack.co.in/docs/api/webhooks.md): list event types; list Events; get an Event; list Webhook deliveries; get a Webhook delivery; retry a Webhook delivery; list Webhook endpoints; create a Webhook endpoint; get a Webhook endpoint; update a Webhook endpoint; delete a Webhook endpoint; rotate a Webhook endpoint's secret; send a test Event
+- [Welcome sequences](https://nudgestack.co.in/docs/api/welcome-sequences.md): list ad greetings; create an ad greeting; get an ad greeting; change an ad greeting; delete an ad greeting
+
+## Optional
+
+- [OpenAPI document](https://nudgestack.co.in/api/openapi.yaml): the full API-key contract
+- [All pages in one file](https://nudgestack.co.in/llms-full.txt)

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Claude — NudgeStack</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="/docs/agents/claude.md">
+</head>
+<body>
+<header><div class="wrap"><img src="/icon.svg" alt=""><a href="/">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="/">Home</a><a href="/docs/agents/">AI agents</a><a href="/api/">API reference</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></nav>
+<main class="wrap">
+<h1 id="connect-claude">Connect Claude</h1>
+<p>Use NudgeStack from Claude on the web, the desktop app and the mobile apps. You add NudgeStack once as a custom connector; the connection then works on every device signed in to your Claude account.</p>
+<h2 id="add-the-connector">Add the connector</h2>
+<ol>
+<li>In Claude, open <strong>Customize &gt; Connectors</strong>.</li>
+<li>Click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Enter <code>https://api.nudgestack.co.in/mcp</code> and click <strong>Continue</strong>.</li>
+<li>Keep the name (or type <code>NudgeStack</code>).</li>
+<li>Under <strong>Sign-in method</strong> choose <strong>OAuth</strong>, then <strong>Claude's OAuth client (CIMD)</strong>.</li>
+<li>Click <strong>Add</strong>, then <strong>Connect</strong>.</li>
+<li>NudgeStack opens: sign in, check which permissions Claude gets (read-only is ticked unless Claude asked for more), and click <strong>Connect</strong>.</li>
+</ol>
+<p>On Team and Enterprise plans an owner adds the connector first in <strong>Organization settings &gt; Connectors</strong>; each member then clicks <strong>Connect</strong> and signs in to NudgeStack with their own account.</p>
+<h2 id="use-it">Use it</h2>
+<p>In a chat, click <strong>+</strong> at the lower left, open <strong>Connectors</strong> and switch NudgeStack on. Then ask, for example:</p>
+<ul>
+<li>&quot;Which WhatsApp chats are waiting for an answer?&quot;</li>
+<li>&quot;Send a verification code to +919876543210.&quot;</li>
+<li>&quot;Prepare a campaign with the diwali_offer template for these numbers.&quot; (It waits for your approval in the portal.)</li>
+</ul>
+<h2 id="without-oauth">Without OAuth</h2>
+<p>If your organisation prefers keys: create an agent key on the Agent access page (<a href="https://app.nudgestack.co.in/agent-access">https://app.nudgestack.co.in/agent-access</a>), choose <strong>API key</strong> as the sign-in method, paste the key and send it as the <code>Authorization</code> header with <code>Bearer</code>.</p>
+<h2 id="disconnect">Disconnect</h2>
+<p>On the NudgeStack Agent access page (<a href="https://app.nudgestack.co.in/agent-access">https://app.nudgestack.co.in/agent-access</a>), click <strong>Disconnect</strong> next to Claude. It stops at once. Removing the connector in Claude alone does not end NudgeStack's side.</p>
+<p>See also: <a href="mcp.html">MCP server</a> · <a href="safety.html">Scopes, caps and approvals</a></p>
+
+<p class="meta">For AI tools: this page as Markdown at <a href="/docs/agents/claude.md">/docs/agents/claude.md</a>; every page at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>

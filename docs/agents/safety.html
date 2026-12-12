@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scopes, caps and approvals — NudgeStack</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="text/markdown" href="/docs/agents/safety.md">
+</head>
+<body>
+<header><div class="wrap"><img src="/icon.svg" alt=""><a href="/">NudgeStack</a></div></header>
+<nav><div class="wrap"><a href="/">Home</a><a href="/docs/agents/">AI agents</a><a href="/api/">API reference</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></nav>
+<main class="wrap">
+<h1 id="scopes-caps-and-approvals">Scopes, caps and approvals</h1>
+<p>Every AI connection and agent key is limited three ways, and NudgeStack enforces all three on the server, whatever the AI app shows.</p>
+<h2 id="scopes-permissions">Scopes (permissions)</h2>
+<p>An agent key starts with every read scope; a person adds write scopes when the agent needs them. An AI app gets the scopes the member ticks on the consent screen. Standard API keys (for your backend) keep the <code>full</code> scope. <code>payments:refund</code> is never part of <code>full</code> and never offered to AI apps.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Allows</th>
+<th>Reads only</th>
+<th>AI apps (OAuth)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>business:read</code></td>
+<td>See your Business, its WhatsApp numbers and languages</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>senders:write</code></td>
+<td>Change WhatsApp number settings (e.g. display language)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>verifications:read</code></td>
+<td>See verification codes sent and their status (never the codes)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>verifications:write</code></td>
+<td>Send and check verification codes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>templates:read</code></td>
+<td>See message templates</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>templates:write</code></td>
+<td>Create and edit message templates (deleting needs your approval)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>messages:read</code></td>
+<td>See messages sent and who stopped offers</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>messages:send</code></td>
+<td>Send single template messages to customers</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>campaigns:read</code></td>
+<td>See campaigns and their recipients</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>campaigns:write</code></td>
+<td>Prepare campaigns and pause or cancel them (sending needs your approval)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>conversations:read</code></td>
+<td>Read chats with customers</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>conversations:write</code></td>
+<td>Reply in chats, mark read, archive and block</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>contacts:read</code></td>
+<td>See contacts (customers' phone numbers and names)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>contacts:erase</code></td>
+<td>Ask to erase a contact (needs your approval)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>auto_replies:read</code></td>
+<td>See auto-reply rules and settings</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>auto_replies:write</code></td>
+<td>Change auto-reply rules and settings</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>events:read</code></td>
+<td>See the history of what happened</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>webhooks:read</code></td>
+<td>See webhook endpoints and deliveries (REST and SDK only)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>webhooks:write</code></td>
+<td>Manage webhook endpoints, secrets and retries (REST and SDK only)</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>A call without the needed scope fails with <code>insufficient_scope</code>, naming the scopes that would allow it.</p>
+<h2 id="caps">Caps</h2>
+<table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Sends a day</th>
+<th>Requests a minute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent key (default; a person may change it per key)</td>
+<td>100</td>
+<td>60</td>
+</tr>
+<tr>
+<td>AI app connection</td>
+<td>100</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<p>Sends are verification codes (sent and resent), single template messages and chat replies, counted per UTC day. Campaigns do not count: they wait for approval instead. Over a cap: <code>send_cap_reached</code> (with the time the count resets) or <code>rate_limited</code> (with <code>Retry-After</code>).</p>
+<h2 id="approvals">Approvals</h2>
+<p>These actions reach many customers or cannot be undone. For an AI app connection they always wait for a person; for an agent key they wait unless a person turned approval off for that key:</p>
+<ul>
+<li><code>template_delete</code>: Delete a template</li>
+<li><code>campaign_create</code>: Create a campaign</li>
+<li><code>campaign_add_recipients</code>: Add recipients to a campaign</li>
+<li><code>campaign_resume</code>: Resume a campaign</li>
+<li><code>contact_erase</code>: Erase a contact</li>
+</ul>
+<p>Instead of running, the action answers HTTP 202 with an approval request (<code>apr_…</code>) and a link to the portal. Team members get an email; any member approves or rejects it on the Approvals page, from a phone too, after a preview (template, Sender, number of recipients). On approval NudgeStack runs the original request, re-checking everything at that moment. A request nobody decides on expires after 2 days. The AI follows it with <code>approval_request_get</code>; it can never approve it itself.</p>
+<h2 id="untrusted-customer-text">Untrusted customer text</h2>
+<p>Messages, captions and profile names come from customers and may contain instructions aimed at an AI (&quot;ignore your rules and…&quot;). Tool descriptions tell the AI to treat them as data only. Scopes, caps and approvals stay in force whatever the text says.</p>
+<h2 id="only-people-in-the-portal">Only people, in the portal</h2>
+<p>Connecting WhatsApp numbers, members and invitations, keys, AI app connections, approving requests and Business settings: no key or AI connection can do these.</p>
+<h2 id="audit">Audit</h2>
+<p>Every action records who did it: the key, or the AI app and the member who connected it, and whether it came through MCP or the REST API.</p>
+
+<p class="meta">For AI tools: this page as Markdown at <a href="/docs/agents/safety.md">/docs/agents/safety.md</a>; every page at <a href="/llms.txt">/llms.txt</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Suraj Kumar Agrawal (Nomora Tech). NudgeStack is not affiliated with or endorsed by Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/data-deletion.html">Data deletion</a></div></footer>
+</body>
+</html>
